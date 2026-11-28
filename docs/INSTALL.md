@@ -18,7 +18,13 @@ If your computer uses `python3` or `py` to launch Python, use that launcher for 
 
 1. Open the [repository home page](https://github.com/Byte-Knight/CMPT-376-assignment-3) on GitHub. Select **Code**, then **Download ZIP**.
 2. Extract the ZIP and locate the folder containing `loglens.py` and the `data` folder. This folder is the repository root.
-3. In your terminal, change to the repository root. Run the commands below from that folder.
+3. In your terminal, change to the repository root. Replace `path/to/extracted-folder` with the path to the folder you found in step 2. Keep the quotes if the path contains spaces.
+
+   ```bash
+   cd "path/to/extracted-folder"
+   ```
+
+Run the commands below from the repository root.
 
 ## Run the sample log
 
@@ -50,7 +56,7 @@ Records matching ERROR: 2
 
 Your CSV must contain columns named exactly `timestamp`, `level`, and `message`. Replace `data/sample_logs.csv` in either example with the path to your CSV. Keep `--file` in the command. Put quotes around the path if it contains spaces.
 
-The optional `--level` flag accepts `INFO`, `WARN`, or `ERROR` in uppercase. Without the flag, LogLens counts all records. LogLens reads the CSV locally and leaves the input file unchanged.
+The optional `--level` flag accepts `INFO`, `WARN`, or `ERROR` in uppercase. Without the flag, LogLens counts all records. LogLens reads the CSV on your computer without uploading or modifying it.
 
 To see the command-line options, run:
 
