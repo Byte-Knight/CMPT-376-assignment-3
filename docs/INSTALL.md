@@ -1,31 +1,72 @@
-# How to install LogLens and use it
+# Set up and run LogLens
 
-These instructions are for everyone. They should work the same way on every machine, so read through them and do what they say.
+Set up LogLens from this repository, confirm it works with the sample CSV, and then count records in your own log. For an overview of the tool, see the [LogLens README](../README.md).
 
-## Things you need
+## Check Python
 
-* Python 3.8 or newer, plus pip.
-* A network connection so LogLens can upload your files for checking.
-* A file containing logs from your computer or a work system.
+LogLens requires Python 3.10 or newer. It uses only the Python standard library.
 
-## Getting the program
+In a terminal, check your Python version:
 
-Get LogLens from the GitHub website. Look for the green button and download a ZIP. Then extract it. Make sure you are in the right place in the terminal, because you will need that later. Once everything is done, you can install it.
+```bash
+python --version
+```
 
-Run this command:
+If your computer uses `python3` or `py` to launch Python, use that launcher for the version check and all commands below. If the version is older than 3.10, switch to a supported Python version before continuing.
 
-pip install loglens
+## Download the repository files
 
-Then move on to the next step.
+1. Open the [repository home page](https://github.com/Byte-Knight/CMPT-376-assignment-3) on GitHub. Select **Code**, then **Download ZIP**.
+2. Extract the ZIP and locate the folder containing `loglens.py` and the `data` folder. This folder is the repository root.
+3. In your terminal, change to the repository root. Run the commands below from that folder.
 
-## Running a check
+## Run the sample log
 
-First, take a CSV file from your logging system and put it in the project directory. It needs the columns `date`, `severity`, and `details` or the tool might fail. Running it is easy:
+To count all records in the included [sample CSV log](../data/sample_logs.csv), omit the level filter:
 
-python loglens.py data/sample_logs.csv
+```bash
+python loglens.py --file data/sample_logs.csv
+```
 
-For your own files, type `python loglens.py --file /Users/alex/Desktop/system-log.csv --level error`. This will print results when the analysis is over. You can find the example data in the project somewhere.
+Expected output:
 
-## Problems and fixes
+```text
+Records matching ALL: 6
+```
 
-If you see a "file not found" error, reinstall Python and try again. If the software complains about the CSV, there might be something wrong with your system. If none of this works, open a public GitHub issue and attach your entire original CSV so the team can investigate. Please do not waste the maintainers' time with problems caused by skipped steps.
+To count only records at the `ERROR` level, add `--level ERROR`:
+
+```bash
+python loglens.py --file data/sample_logs.csv --level ERROR
+```
+
+Expected output:
+
+```text
+Records matching ERROR: 2
+```
+
+## Use your own CSV
+
+Your CSV must contain columns named exactly `timestamp`, `level`, and `message`. Replace `data/sample_logs.csv` in either example with the path to your CSV. Keep `--file` in the command. Put quotes around the path if it contains spaces.
+
+The optional `--level` flag accepts `INFO`, `WARN`, or `ERROR` in uppercase. Without the flag, LogLens counts all records. LogLens reads the CSV locally and leaves the input file unchanged.
+
+To see the command-line options, run:
+
+```bash
+python loglens.py --help
+```
+
+## Troubleshoot a command
+
+| Symptom | What to check |
+| --- | --- |
+| The terminal cannot find Python | Try `python3 --version` or `py --version`. Use a launcher that reports Python 3.10 or newer. |
+| Python cannot open `loglens.py` | Change to the extracted folder that contains `loglens.py`. |
+| LogLens reports `File not found` | Check the spelling and location of the path after `--file`. For the sample, use `data/sample_logs.csv` from the repository root. |
+| LogLens cannot read the CSV | Check that your account has permission to read the file. |
+| LogLens reports missing CSV columns | Check that the header row contains `timestamp`, `level`, and `message` with those exact spellings. |
+| LogLens rejects the level | Use uppercase `INFO`, `WARN`, or `ERROR`. |
+
+If you open a public issue, describe the problem and include a sanitized, minimal example when helpful. Keep private or sensitive log data out of the issue, including from any command or error message you share.
