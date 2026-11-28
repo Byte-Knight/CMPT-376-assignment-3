@@ -13,7 +13,7 @@ LogLens uses the Python standard library, so no additional packages are required
 
 ## Quick start
 
-Follow the [installation and usage guide](docs/INSTALL.md) to download and extract the files. In your terminal, open the repository root, the folder containing `loglens.py`. Run this command to count the `ERROR` records in the included sample log:
+Follow the [installation and usage guide](docs/INSTALL.md) to download and extract the files. In your terminal, open the repository root, the folder containing `loglens.py`. Run this command to count the `ERROR` records in the included [sample CSV log](data/sample_logs.csv):
 
 ```bash
 python loglens.py --file data/sample_logs.csv --level ERROR
@@ -29,7 +29,7 @@ If your Python launcher is `python3` or `py`, use it in place of `python`.
 
 ## Use your own CSV
 
-Your CSV must contain columns named `timestamp`, `level`, and `message`. See the [sample CSV log](data/sample_logs.csv) for an example.
+Your CSV must contain columns named exactly `timestamp`, `level`, and `message`.
 
 Pass the path to your CSV with `--file`. To count records at one level, add `--level` followed by `INFO`, `WARN`, or `ERROR`. Omit `--level` to count all records.
 
