@@ -56,6 +56,12 @@ Records matching ERROR: 2
 
 Your CSV must contain columns named exactly `timestamp`, `level`, and `message`. Replace `data/sample_logs.csv` in either example with the path to your CSV. Keep `--file` in the command. Put quotes around the path if it contains spaces.
 
+For example, replace the quoted path below with the path to your CSV:
+
+```bash
+python loglens.py --file "path/to/your log.csv" --level ERROR
+```
+
 The optional `--level` flag accepts `INFO`, `WARN`, or `ERROR` in uppercase. Without the flag, LogLens counts all records. LogLens reads the CSV on your computer without uploading or modifying it.
 
 To see the command-line options, run:
@@ -76,3 +82,4 @@ python loglens.py --help
 | LogLens rejects the level | Use uppercase `INFO`, `WARN`, or `ERROR`. |
 
 If you open a public issue, describe the problem and include a sanitized, minimal example when helpful. Keep private or sensitive log data out of the issue, including from any command or error message you share.
+
